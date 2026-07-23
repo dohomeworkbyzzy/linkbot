@@ -1,0 +1,233 @@
+[
+  {
+    "id": "openai",
+    "name": "OpenAI",
+    "category": "official-global",
+    "protocol": "openai-compatible",
+    "base_url": "https://api.openai.com/v1",
+    "default_model": "gpt-4.1-mini",
+    "models": ["gpt-4.1-mini", "gpt-4.1", "gpt-4o-mini"],
+    "needs_key": true,
+    "notes": "Official OpenAI-compatible endpoint."
+  },
+  {
+    "id": "anthropic",
+    "name": "Anthropic Claude",
+    "category": "official-global",
+    "protocol": "anthropic-compatible",
+    "base_url": "https://api.anthropic.com/v1",
+    "default_model": "claude-sonnet-4-5",
+    "models": ["claude-sonnet-4-5", "claude-opus-4-1"],
+    "needs_key": true,
+    "notes": "Native Anthropic Messages API."
+  },
+  {
+    "id": "deepseek",
+    "name": "DeepSeek",
+    "category": "official-cn",
+    "protocol": "openai-compatible",
+    "base_url": "https://api.deepseek.com",
+    "default_model": "deepseek-v4-flash",
+    "models": ["deepseek-v4-flash", "deepseek-v4-pro"],
+    "needs_key": true,
+    "notes": "DeepSeek official OpenAI-compatible endpoint."
+  },
+  {
+    "id": "deepseek-anthropic",
+    "name": "DeepSeek Anthropic-compatible",
+    "category": "official-cn",
+    "protocol": "anthropic-compatible",
+    "base_url": "https://api.deepseek.com/anthropic",
+    "default_model": "deepseek-v4-pro",
+    "models": ["deepseek-v4-pro", "deepseek-v4-flash"],
+    "needs_key": true,
+    "notes": "DeepSeek Anthropic-compatible endpoint."
+  },
+  {
+    "id": "qwen-dashscope",
+    "name": "Alibaba Bailian / Qwen DashScope",
+    "category": "official-cn",
+    "protocol": "openai-compatible",
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "default_model": "qwen-plus",
+    "models": ["qwen-plus", "qwen-max", "qwen-turbo", "qwen3-coder-plus"],
+    "needs_key": true,
+    "notes": "Legacy DashScope compatible-mode endpoint; Alibaba now also recommends workspace regional domains."
+  },
+  {
+    "id": "qwen-bailian-workspace",
+    "name": "Alibaba Bailian Workspace Domain",
+    "category": "official-cn",
+    "protocol": "openai-compatible",
+    "base_url": "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+    "default_model": "qwen-plus",
+    "models": ["qwen-plus", "qwen-max", "qwen-turbo", "qwen3-coder-plus"],
+    "needs_key": true,
+    "notes": "Replace {WorkspaceId} with your Bailian workspace ID."
+  },
+  {
+    "id": "siliconflow",
+    "name": "SiliconFlow",
+    "category": "official-cn",
+    "protocol": "openai-compatible",
+    "base_url": "https://api.siliconflow.cn/v1",
+    "default_model": "Pro/zai-org/GLM-4.7",
+    "models": ["Pro/zai-org/GLM-4.7", "Qwen/Qwen3-Coder-480B-A35B-Instruct", "deepseek-ai/DeepSeek-V3"],
+    "needs_key": true,
+    "notes": "OpenAI-compatible chat completions."
+  },
+  {
+    "id": "moonshot",
+    "name": "Moonshot / Kimi",
+    "category": "official-cn",
+    "protocol": "openai-compatible",
+    "base_url": "https://api.moonshot.cn/v1",
+    "default_model": "kimi-k2",
+    "models": ["kimi-k2", "moonshot-v1-8k", "moonshot-v1-32k", "moonshot-v1-128k"],
+    "needs_key": true,
+    "notes": "Moonshot OpenAI-compatible endpoint."
+  },
+  {
+    "id": "zai",
+    "name": "Z.ai / Zhipu GLM",
+    "category": "official-cn",
+    "protocol": "openai-compatible",
+    "base_url": "https://open.bigmodel.cn/api/paas/v4",
+    "default_model": "glm-4.7",
+    "models": ["glm-4.7", "glm-4.5", "glm-4-plus"],
+    "needs_key": true,
+    "notes": "Zhipu/Z.ai OpenAI-style chat completions."
+  },
+  {
+    "id": "volcengine-ark",
+    "name": "Volcengine Ark",
+    "category": "official-cn",
+    "protocol": "openai-compatible",
+    "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+    "default_model": "ep-xxxxxxxx",
+    "models": ["ep-xxxxxxxx"],
+    "needs_key": true,
+    "notes": "Model is usually your Ark endpoint ID."
+  },
+  {
+    "id": "minimax",
+    "name": "MiniMax",
+    "category": "official-cn",
+    "protocol": "openai-compatible",
+    "base_url": "https://api.minimax.chat/v1",
+    "default_model": "MiniMax-Text-01",
+    "models": ["MiniMax-Text-01"],
+    "needs_key": true,
+    "notes": "OpenAI-compatible endpoint if enabled on your account."
+  },
+  {
+    "id": "stepfun",
+    "name": "StepFun",
+    "category": "official-cn",
+    "protocol": "openai-compatible",
+    "base_url": "https://api.stepfun.com/v1",
+    "default_model": "step-2-16k",
+    "models": ["step-2-16k", "step-1-8k"],
+    "needs_key": true,
+    "notes": "OpenAI-compatible endpoint."
+  },
+  {
+    "id": "baichuan",
+    "name": "Baichuan AI",
+    "category": "official-cn",
+    "protocol": "openai-compatible",
+    "base_url": "https://api.baichuan-ai.com/v1",
+    "default_model": "Baichuan4",
+    "models": ["Baichuan4", "Baichuan3-Turbo"],
+    "needs_key": true,
+    "notes": "OpenAI-compatible endpoint."
+  },
+  {
+    "id": "openrouter",
+    "name": "OpenRouter",
+    "category": "aggregator-global",
+    "protocol": "openai-compatible",
+    "base_url": "https://openrouter.ai/api/v1",
+    "default_model": "openai/gpt-5.2",
+    "models": ["openai/gpt-5.2", "anthropic/claude-sonnet-4.5", "google/gemini-2.5-pro"],
+    "needs_key": true,
+    "notes": "Aggregator with OpenAI-compatible chat completions."
+  },
+  {
+    "id": "aihubmix",
+    "name": "AIHubMix",
+    "category": "relay",
+    "protocol": "openai-compatible",
+    "base_url": "https://aihubmix.com/v1",
+    "default_model": "gpt-4o-mini",
+    "models": ["gpt-4o-mini", "gpt-4o", "claude-sonnet-4-5"],
+    "needs_key": true,
+    "notes": "Relay station; confirm model names and terms on your account."
+  },
+  {
+    "id": "302ai",
+    "name": "302.AI",
+    "category": "relay",
+    "protocol": "openai-compatible",
+    "base_url": "https://api.302.ai/v1",
+    "default_model": "gpt-4o-mini",
+    "models": ["gpt-4o-mini", "claude-sonnet-4-5", "gemini-2.5-pro"],
+    "needs_key": true,
+    "notes": "Relay station; confirm model names and terms on your account."
+  },
+  {
+    "id": "one-api-local",
+    "name": "One API / New API local gateway",
+    "category": "local-gateway",
+    "protocol": "openai-compatible",
+    "base_url": "http://127.0.0.1:3000/v1",
+    "default_model": "gpt-4o-mini",
+    "models": ["gpt-4o-mini", "deepseek-v4-flash", "qwen-plus"],
+    "needs_key": true,
+    "notes": "For self-hosted One API or New API gateways."
+  },
+  {
+    "id": "litellm-local",
+    "name": "LiteLLM local gateway",
+    "category": "local-gateway",
+    "protocol": "openai-compatible",
+    "base_url": "http://127.0.0.1:4000/v1",
+    "default_model": "gpt-4o-mini",
+    "models": ["gpt-4o-mini", "deepseek-v4-flash", "qwen-plus"],
+    "needs_key": true,
+    "notes": "For self-hosted LiteLLM proxy."
+  },
+  {
+    "id": "ollama",
+    "name": "Ollama local",
+    "category": "local-model",
+    "protocol": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "default_model": "qwen2.5:7b",
+    "models": ["qwen2.5:7b", "llama3.1:8b", "deepseek-r1:8b"],
+    "needs_key": false,
+    "notes": "Local Ollama /api/chat."
+  },
+  {
+    "id": "custom-openai",
+    "name": "Custom OpenAI-compatible endpoint",
+    "category": "custom",
+    "protocol": "openai-compatible",
+    "base_url": "https://example.com/v1",
+    "default_model": "your-model",
+    "models": ["your-model"],
+    "needs_key": true,
+    "notes": "Use this for most relay stations and OpenAI-compatible services."
+  },
+  {
+    "id": "custom-anthropic",
+    "name": "Custom Anthropic-compatible endpoint",
+    "category": "custom",
+    "protocol": "anthropic-compatible",
+    "base_url": "https://example.com/v1",
+    "default_model": "your-claude-model",
+    "models": ["your-claude-model"],
+    "needs_key": true,
+    "notes": "Use this for Claude-compatible relay stations."
+  }
+]

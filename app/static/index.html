@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>LinkBot 控制台</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <!-- Icon paths are from Lucide Icons (ISC License). -->
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2a6 6 0 0 1 0-8.5M16.2 7.8a6 6 0 0 1 0 8.5M19.1 4.9a10 10 0 0 1 0 14.1"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8M4 12h16"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M15 12h-5M15 8h-5M17 17H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14v14a2 2 0 0 1-2 2Z"/><path d="M17 17a2 2 0 0 0 2 2h2v-2h-4Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+    <symbol id="i-square" viewBox="0 0 24 24"><rect width="14" height="14" x="5" y="5" rx="1"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.2 6.5L3 16M3 16v5M3 16h5M3 12A9 9 0 0 1 18.2 5.5L21 8M21 8V3M21 8h-5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m9 11 3 3L22 4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15 7l2 2M18 4l2 2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.1 12a10 10 0 0 1 19.8 0 10 10 0 0 1-19.8 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7L20 14M20 19v-5h-5"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="m12 22 3-3-3-3M18 13l-3 3-7-7 3-3ZM2 21l6-6M5 6l3-3M19 8l3-3"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.2a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.2a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.2a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.2a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-mark"><svg><use href="#i-bot"/></svg></span>
+        <span><strong>LinkBot</strong><small>本地控制台</small></span>
+      </div>
+      <nav class="primary-nav" aria-label="主导航">
+        <button class="nav-item active" data-view="dashboard"><svg><use href="#i-layout-dashboard"/></svg><span>总览</span></button>
+        <button class="nav-item" data-view="model"><svg><use href="#i-cpu"/></svg><span>模型服务</span></button>
+        <button class="nav-item" data-view="channels"><svg><use href="#i-radio"/></svg><span>平台接入</span></button>
+        <button class="nav-item" data-view="napcat"><svg><use href="#i-bot"/></svg><span>NapCat</span></button>
+        <button class="nav-item" data-view="logs"><svg><use href="#i-scroll"/></svg><span>运行日志</span><span class="nav-count" id="log-count">0</span></button>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="local-dot"></span>
+        <span>仅限本机管理</span>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menu-button" title="打开导航" aria-label="打开导航"><svg><use href="#i-menu"/></svg></button>
+        <div class="page-heading">
+          <h1 id="page-title">运行总览</h1>
+          <span id="page-subtitle">查看连接状态与最近活动</span>
+        </div>
+        <div class="top-actions">
+          <span class="top-status" id="top-status"><span></span>正在读取</span>
+          <button class="button primary" id="start-all-button"><svg><use href="#i-play"/></svg><span>启动全部</span></button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="view active" id="view-dashboard">
+          <div class="status-grid">
+            <article class="status-card" id="status-bot">
+              <div class="status-card-head"><span class="status-icon"><svg><use href="#i-bot"/></svg></span><span class="state-dot"></span></div>
+              <span class="status-label">Bot 服务</span><strong>读取中</strong><small>Webhook 服务</small>
+            </article>
+            <article class="status-card" id="status-llm">
+              <div class="status-card-head"><span class="status-icon"><svg><use href="#i-cpu"/></svg></span><span class="state-dot"></span></div>
+              <span class="status-label">模型接口</span><strong>读取中</strong><small>尚未载入</small>
+            </article>
+            <article class="status-card" id="status-napcat">
+              <div class="status-card-head"><span class="status-icon"><svg><use href="#i-radio"/></svg></span><span class="state-dot"></span></div>
+              <span class="status-label">NapCat</span><strong>读取中</strong><small>QQ 接入层</small>
+            </article>
+            <article class="status-card" id="status-onebot">
+              <div class="status-card-head"><span class="status-icon"><svg><use href="#i-plug"/></svg></span><span class="state-dot"></span></div>
+              <span class="status-label">QQ 连接</span><strong>读取中</strong><small>OneBot v11</small>
+            </article>
+          </div>
+
+          <section class="next-action" id="next-action">
+            <div class="next-index">01</div>
+            <div><span class="eyebrow">当前步骤</span><h2>正在检查配置</h2><p>控制台正在读取本地运行状态。</p></div>
+            <button class="button primary" id="next-action-button"><svg><use href="#i-chevron"/></svg><span>继续</span></button>
+          </section>
+
+          <div class="dashboard-columns">
+            <section class="panel checklist-panel">
+              <div class="panel-header"><div><span class="eyebrow">启动检查</span><h2>连接链路</h2></div><button class="icon-button" id="refresh-button" title="刷新状态" aria-label="刷新状态"><svg><use href="#i-refresh"/></svg></button></div>
+              <div class="checklist" id="checklist"></div>
+            </section>
+
+            <section class="panel chat-panel">
+              <div class="panel-header"><div><span class="eyebrow">本地预览</span><h2>测试对话</h2></div><span class="mini-badge" id="chat-model">未配置</span></div>
+              <div class="chat-stream" id="chat-stream">
+                <div class="chat-empty"><svg><use href="#i-send"/></svg><span>在这里验证模型回复</span></div>
+              </div>
+              <form class="chat-composer" id="chat-form">
+                <button type="button" class="icon-button composer-tool" id="chat-image-mode" title="图片生成" aria-label="图片生成"><svg><use href="#i-image"/></svg></button>
+                <button type="button" class="icon-button composer-tool" id="chat-voice-mode" title="语音回答" aria-label="语音回答"><svg><use href="#i-volume"/></svg></button>
+                <input id="chat-input" autocomplete="off" placeholder="输入一条测试消息" aria-label="测试消息">
+                <button class="icon-button filled" title="发送" aria-label="发送"><svg><use href="#i-send"/></svg></button>
+              </form>
+            </section>
+          </div>
+
+          <section class="activity-section">
+            <div class="section-heading"><div><span class="eyebrow">实时状态</span><h2>最近活动</h2></div><button class="text-button" data-view-target="logs">查看全部 <svg><use href="#i-chevron"/></svg></button></div>
+            <div class="activity-list" id="recent-activity"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-model">
+          <form id="model-form" class="settings-form">
+            <div class="form-intro"><div><span class="eyebrow">LLM Provider</span><h2>模型服务</h2><p>支持官方接口、兼容接口、中转站和本地 Ollama。</p></div><button class="button primary" type="submit"><svg><use href="#i-check"/></svg><span>保存模型配置</span></button></div>
+            <div class="settings-section">
+              <div class="settings-copy"><h3>服务商与协议</h3><p>选择预设后仍可修改接口地址和模型名。</p></div>
+              <div class="form-grid">
+                <label class="field span-2"><span>服务商 / 中转站</span><select id="model-provider"></select></label>
+                <label class="field"><span>接口协议</span><select id="model-protocol"><option value="openai-compatible">OpenAI Chat Completions</option><option value="openai-responses">OpenAI Responses</option><option value="anthropic-compatible">Anthropic Messages</option><option value="ollama">Ollama</option></select></label>
+                <label class="field"><span>模型名称</span><input id="model-name" list="model-suggestions" required><datalist id="model-suggestions"></datalist></label>
+                <label class="field span-2"><span>API Base URL</span><input id="model-base-url" type="url" required></label>
+                <label class="field span-2"><span>API Key</span><div class="input-action"><input id="model-api-key" type="password" autocomplete="new-password"><button type="button" class="icon-button input-button" id="toggle-key" title="显示或隐藏 API Key" aria-label="显示或隐藏 API Key"><svg><use href="#i-eye"/></svg></button></div><span class="field-meta"><small id="api-key-hint">尚未设置</small><button type="button" class="clear-secret" id="clear-api-key">清除已保存 Key</button></span></label>
+              </div>
+            </div>
+            <div class="settings-section">
+              <div class="settings-copy"><h3>生成参数</h3><p>保存后会立即重建模型客户端，无需重启 Bot。</p></div>
+              <div class="form-grid">
+                <label class="field"><span>温度</span><input id="model-temperature" type="number" min="0" max="2" step="0.1"></label>
+                <label class="field"><span>超时（秒）</span><input id="model-timeout" type="number" min="1" max="300"></label>
+                <label class="field"><span>推理强度</span><select id="model-reasoning"><option value="">不指定</option><option value="low">low</option><option value="medium">medium</option><option value="high">high</option><option value="xhigh">xhigh</option></select></label>
+                <label class="field"><span>历史消息数</span><input id="model-history" type="number" min="0" max="100"></label>
+                <label class="field span-2"><span>系统提示词</span><textarea id="model-system-prompt" rows="5"></textarea></label>
+              </div>
+            </div>
+            <div class="settings-section media-settings-section">
+              <div class="settings-copy"><div class="capability-title"><span class="capability-icon"><svg><use href="#i-image"/></svg></span><div><h3>图片生成</h3><p>OpenAI-compatible Images API</p></div></div><label class="switch"><input type="checkbox" id="image-enabled"><span></span><em>启用</em></label></div>
+              <div class="media-config" id="image-settings">
+                <div class="form-grid">
+                  <label class="field span-2"><span>图片 API Base URL</span><input id="image-base-url" type="url" placeholder="留空复用文本 API 地址"><small>接口需支持 /images/generations</small></label>
+                  <label class="field"><span>图片模型</span><input id="image-model" list="image-models"><datalist id="image-models"><option value="gpt-image-2"></option><option value="gpt-image-1"></option><option value="dall-e-3"></option><option value="glm-image"></option><option value="cogview-4-250304"></option><option value="cogview-3-flash"></option></datalist></label>
+                  <label class="field"><span>尺寸</span><select id="image-size"><option value="1024x1024">1024 × 1024</option><option value="1280x1280">1280 × 1280</option><option value="1024x1536">1024 × 1536</option><option value="1536x1024">1536 × 1024</option><option value="1440x720">1440 × 720</option><option value="720x1440">720 × 1440</option></select></label>
+                  <label class="field"><span>质量</span><select id="image-quality"><option value="">使用服务商默认值</option><option value="low">low</option><option value="medium">medium</option><option value="high">high</option><option value="standard">standard</option><option value="hd">hd</option></select></label>
+                  <label class="field"><span>图片 API Key</span><input id="image-api-key" type="password" autocomplete="new-password" placeholder="留空复用文本 API Key"><span class="field-meta"><small id="image-key-hint">复用文本 Key</small><button type="button" class="clear-secret" id="clear-image-key">清除</button></span></label>
+                  <label class="field span-2"><span>测试提示词</span><div class="test-input-row"><input id="image-test-prompt" value="一只戴着耳机的白色机器人，简洁插画风格"><button class="button secondary" type="button" id="test-image-button"><svg><use href="#i-image"/></svg><span>生成测试图</span></button></div></label>
+                </div>
+                <div class="media-test-result" id="image-test-result"><span>尚未测试</span></div>
+              </div>
+            </div>
+            <div class="settings-section media-settings-section">
+              <div class="settings-copy"><div class="capability-title"><span class="capability-icon voice"><svg><use href="#i-volume"/></svg></span><div><h3>语音回复</h3><p>OpenAI-compatible Speech API</p></div></div><label class="switch"><input type="checkbox" id="tts-enabled"><span></span><em>启用</em></label></div>
+              <div class="media-config" id="tts-settings">
+                <div class="form-grid">
+                  <label class="field span-2"><span>语音 API Base URL</span><input id="tts-base-url" type="url" placeholder="留空复用文本 API 地址"><small>接口需支持 /audio/speech</small></label>
+                  <label class="field"><span>语音模型</span><input id="tts-model" list="tts-models"><datalist id="tts-models"><option value="gpt-4o-mini-tts"></option><option value="tts-1"></option><option value="tts-1-hd"></option></datalist></label>
+                  <label class="field"><span>音色</span><input id="tts-voice" list="tts-voices"><datalist id="tts-voices"><option value="alloy"></option><option value="ash"></option><option value="coral"></option><option value="echo"></option><option value="nova"></option><option value="sage"></option><option value="shimmer"></option><option value="verse"></option></datalist></label>
+                  <label class="field"><span>输出格式</span><select id="tts-format"><option value="mp3">MP3</option><option value="opus">Opus</option><option value="aac">AAC</option><option value="flac">FLAC</option><option value="wav">WAV</option></select></label>
+                  <label class="field"><span>语音 API Key</span><input id="tts-api-key" type="password" autocomplete="new-password" placeholder="留空复用文本 API Key"><span class="field-meta"><small id="tts-key-hint">复用文本 Key</small><button type="button" class="clear-secret" id="clear-tts-key">清除</button></span></label>
+                  <label class="field span-2"><span>说话风格</span><input id="tts-instructions" placeholder="可选，例如：自然、温和地使用中文回答"></label>
+                  <label class="field span-2"><span>测试文本</span><div class="test-input-row"><input id="tts-test-text" value="你好，LinkBot 语音连接测试成功。"><button class="button secondary" type="button" id="test-tts-button"><svg><use href="#i-volume"/></svg><span>生成测试语音</span></button></div></label>
+                </div>
+                <div class="media-test-result" id="tts-test-result"><span>尚未测试</span></div>
+              </div>
+            </div>
+            <div class="test-strip">
+              <div><span class="eyebrow">连接检查</span><strong id="llm-test-state">尚未测试</strong><small id="llm-test-result">保存配置后测试模型接口</small></div>
+              <button class="button secondary" type="button" id="test-llm-button"><svg><use href="#i-plug"/></svg><span>测试连接</span></button>
+            </div>
+          </form>
+        </section>
+
+        <section class="view" id="view-channels">
+          <form id="channels-form" class="settings-form">
+            <div class="form-intro"><div><span class="eyebrow">Channels</span><h2>平台接入</h2><p>选择机器人要接收消息的平台。</p></div><button class="button primary" type="submit"><svg><use href="#i-check"/></svg><span>保存平台配置</span></button></div>
+            <div class="platform-selector">
+              <label class="platform-option"><input type="checkbox" id="platform-onebot"><span class="platform-symbol qq">Q</span><span><strong>QQ / OneBot</strong><small>通过 NapCat 接入</small></span><span class="check-mark"><svg><use href="#i-check"/></svg></span></label>
+              <label class="platform-option"><input type="checkbox" id="platform-dingtalk"><span class="platform-symbol ding">D</span><span><strong>钉钉</strong><small>机器人回调</small></span><span class="check-mark"><svg><use href="#i-check"/></svg></span></label>
+              <label class="platform-option"><input type="checkbox" id="platform-telegram"><span class="platform-symbol tg">T</span><span><strong>Telegram</strong><small>Bot API Webhook</small></span><span class="check-mark"><svg><use href="#i-check"/></svg></span></label>
+            </div>
+            <div class="settings-section" id="onebot-fields">
+              <div class="settings-copy"><h3>QQ / OneBot</h3><p>默认端口与控制台自动配置保持一致。</p></div>
+              <div class="form-grid">
+                <label class="field span-2"><span>OneBot API 地址</span><input id="onebot-api-base" type="url"></label>
+                <label class="field span-2"><span>群聊回复策略</span><select id="onebot-group-reply-mode"><option value="mention">仅 @ 机器人时回复</option><option value="all">回复所有群消息</option><option value="off">关闭群聊回复</option></select><small>私聊不受此设置影响</small></label>
+                <label class="field span-2"><span>访问 Token</span><input id="onebot-token" type="password" autocomplete="new-password"><span class="field-meta"><small id="onebot-token-hint">可留空</small><button type="button" class="clear-secret" id="clear-onebot-token">清除</button></span></label>
+                <label class="field span-2"><span>自定义启动命令</span><input id="qq-login-command"><small>使用内置 NapCat 时无需填写</small></label>
+              </div>
+            </div>
+            <div class="settings-section" id="dingtalk-fields">
+              <div class="settings-copy"><h3>钉钉</h3><p>机器人回调签名密钥。</p></div>
+              <div class="form-grid"><label class="field span-2"><span>Signing Secret</span><input id="dingtalk-secret" type="password" autocomplete="new-password"><span class="field-meta"><small id="dingtalk-secret-hint"></small><button type="button" class="clear-secret" id="clear-dingtalk-secret">清除</button></span></label></div>
+            </div>
+            <div class="settings-section" id="telegram-fields">
+              <div class="settings-copy"><h3>Telegram</h3><p>从 BotFather 获取的机器人 Token。</p></div>
+              <div class="form-grid"><label class="field span-2"><span>Bot Token</span><input id="telegram-token" type="password" autocomplete="new-password"><span class="field-meta"><small id="telegram-token-hint"></small><button type="button" class="clear-secret" id="clear-telegram-token">清除</button></span></label></div>
+            </div>
+            <div class="settings-section">
+              <div class="settings-copy"><h3>服务地址</h3><p>修改端口后需要重新启动控制台。</p></div>
+              <div class="form-grid">
+                <label class="field"><span>监听地址</span><input id="server-host"></label>
+                <label class="field"><span>端口</span><input id="server-port" type="number" min="1" max="65535"></label>
+                <label class="field span-2"><span>公网 Base URL</span><input id="public-base-url" type="url" placeholder="可选"></label>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="view" id="view-napcat">
+          <div class="form-intro"><div><span class="eyebrow">QQ Runtime</span><h2>NapCat 管理</h2><p>安装、登录、配置 OneBot 和检查连接。</p></div><div class="inline-actions"><button class="button secondary" id="napcat-refresh"><svg><use href="#i-refresh"/></svg><span>刷新</span></button><button class="button primary" id="napcat-main-action"><svg><use href="#i-play"/></svg><span>启动</span></button></div></div>
+          <div class="napcat-summary">
+            <div class="runtime-identity"><span class="napcat-logo">N</span><div><h3>NapCatQQ</h3><p id="napcat-version">尚未安装</p></div></div>
+            <div class="runtime-metrics"><div><span>进程</span><strong id="napcat-process-state">未运行</strong></div><div><span>登录</span><strong id="napcat-login-state">未连接</strong></div><div><span>OneBot</span><strong id="napcat-config-state">未配置</strong></div></div>
+          </div>
+          <div class="operation-list">
+            <article class="operation-row"><span class="operation-index">01</span><div><h3>安装运行环境</h3><p id="install-detail">下载最新 Windows Node 版本到 vendor/napcat。</p></div><button class="button secondary" id="install-napcat"><svg><use href="#i-download"/></svg><span>安装</span></button></article>
+            <article class="operation-row"><span class="operation-index">02</span><div><h3>扫码登录 QQ</h3><p id="login-detail">启动 NapCat 后在控制台内显示登录二维码。</p></div><button class="button secondary" id="open-napcat-webui"><svg><use href="#i-external"/></svg><span>登录 QQ</span></button></article>
+            <article class="operation-row"><span class="operation-index">03</span><div><h3>写入 OneBot 连接</h3><p id="configure-detail">登录成功后写入 HTTP Server 与 Webhook。</p></div><button class="button secondary" id="configure-napcat"><svg><use href="#i-settings"/></svg><span>自动配置</span></button></article>
+            <article class="operation-row"><span class="operation-index">04</span><div><h3>重启并检查</h3><p id="test-detail">使配置生效并验证 QQ 登录信息。</p></div><div class="inline-actions"><button class="icon-button" id="restart-napcat" title="重启 NapCat" aria-label="重启 NapCat"><svg><use href="#i-rotate"/></svg></button><button class="button secondary" id="test-napcat"><svg><use href="#i-plug"/></svg><span>测试连接</span></button></div></article>
+          </div>
+          <section class="console-panel"><div class="panel-header"><div><span class="eyebrow">Process Output</span><h2>NapCat 输出</h2></div><span class="live-indicator"><span></span>实时</span></div><pre id="napcat-console">等待进程输出...</pre></section>
+        </section>
+
+        <section class="view" id="view-logs">
+          <div class="form-intro"><div><span class="eyebrow">Activity</span><h2>运行日志</h2><p>展示控制台、模型、平台和 NapCat 的最近事件。</p></div><div class="log-tools"><select id="log-source" aria-label="日志来源"><option value="">全部来源</option><option value="QQ">QQ</option><option value="模型">模型</option><option value="NapCat">NapCat</option><option value="控制台">控制台</option></select><button class="icon-button" id="logs-refresh" title="刷新日志" aria-label="刷新日志"><svg><use href="#i-refresh"/></svg></button></div></div>
+          <div class="log-table-wrap"><table class="log-table"><thead><tr><th>时间</th><th>级别</th><th>来源</th><th>事件</th></tr></thead><tbody id="log-table-body"></tbody></table></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="setup-dialog" class="setup-dialog">
+    <div class="setup-layout">
+      <aside class="setup-side">
+        <div class="brand"><span class="brand-mark"><svg><use href="#i-bot"/></svg></span><span><strong>LinkBot</strong><small>首次设置</small></span></div>
+        <ol class="setup-steps">
+          <li class="active" data-step="1"><span>1</span><div><strong>模型接口</strong><small>服务商与 API</small></div></li>
+          <li data-step="2"><span>2</span><div><strong>接入平台</strong><small>选择消息渠道</small></div></li>
+          <li data-step="3"><span>3</span><div><strong>QQ 运行时</strong><small>NapCat 与 OneBot</small></div></li>
+          <li data-step="4"><span>4</span><div><strong>完成</strong><small>保存并启动</small></div></li>
+        </ol>
+      </aside>
+      <div class="setup-content">
+        <button class="icon-button setup-close" id="setup-close" title="稍后设置" aria-label="关闭设置"><svg><use href="#i-x"/></svg></button>
+        <div class="setup-page active" data-step="1">
+          <span class="eyebrow">步骤 1 / 4</span><h2>连接模型服务</h2><p class="setup-lead">选择官方服务、中转站或兼容接口。</p>
+          <div class="form-grid setup-grid">
+            <label class="field span-2"><span>服务商 / 中转站</span><select id="wizard-provider"></select></label>
+            <label class="field"><span>接口协议</span><select id="wizard-protocol"><option value="openai-compatible">OpenAI Chat Completions</option><option value="openai-responses">OpenAI Responses</option><option value="anthropic-compatible">Anthropic Messages</option><option value="ollama">Ollama</option></select></label>
+            <label class="field"><span>模型名称</span><input id="wizard-model" required></label>
+            <label class="field span-2"><span>API Base URL</span><input id="wizard-base-url" type="url" required></label>
+            <label class="field span-2"><span>API Key</span><input id="wizard-api-key" type="password" autocomplete="new-password"></label>
+          </div>
+        </div>
+        <div class="setup-page" data-step="2">
+          <span class="eyebrow">步骤 2 / 4</span><h2>选择接入平台</h2><p class="setup-lead">后续可以随时增加或关闭平台。</p>
+          <div class="wizard-platforms">
+            <label><input type="checkbox" id="wizard-onebot"><span class="platform-symbol qq">Q</span><span><strong>QQ / OneBot</strong><small>推荐使用 NapCat</small></span><span class="check-mark"><svg><use href="#i-check"/></svg></span></label>
+            <label><input type="checkbox" id="wizard-dingtalk"><span class="platform-symbol ding">D</span><span><strong>钉钉</strong><small>机器人回调</small></span><span class="check-mark"><svg><use href="#i-check"/></svg></span></label>
+            <label><input type="checkbox" id="wizard-telegram"><span class="platform-symbol tg">T</span><span><strong>Telegram</strong><small>Bot API</small></span><span class="check-mark"><svg><use href="#i-check"/></svg></span></label>
+          </div>
+        </div>
+        <div class="setup-page" data-step="3">
+          <span class="eyebrow">步骤 3 / 4</span><h2>准备 QQ 运行时</h2><p class="setup-lead">默认值适用于本机 NapCat 自动配置。</p>
+          <div class="form-grid setup-grid">
+            <label class="field span-2"><span>OneBot API 地址</span><input id="wizard-onebot-api" type="url"></label>
+            <label class="field span-2"><span>OneBot Token</span><input id="wizard-onebot-token" type="password" autocomplete="new-password"><small>可留空</small></label>
+            <label class="field span-2"><span>NapCat 登录页</span><input id="wizard-webui-url" type="url"></label>
+          </div>
+        </div>
+        <div class="setup-page setup-finish" data-step="4">
+          <span class="finish-mark"><svg><use href="#i-check"/></svg></span><span class="eyebrow">步骤 4 / 4</span><h2>配置已经就绪</h2><p class="setup-lead">保存后控制台会安装或启动 NapCat。首次登录请在 NapCat 页面打开二维码。</p>
+          <div class="finish-summary" id="wizard-summary"></div>
+        </div>
+        <footer class="setup-footer"><button class="button ghost" id="wizard-back">上一步</button><span id="wizard-position">1 / 4</span><button class="button primary" id="wizard-next"><span>下一步</span><svg><use href="#i-chevron"/></svg></button></footer>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="napcat-login-dialog" class="napcat-login-dialog">
+    <header class="napcat-login-head">
+      <div><span class="eyebrow">NapCat QR Code</span><h2>QQ 扫码登录</h2></div>
+      <button class="icon-button" id="napcat-login-close" title="关闭" aria-label="关闭登录窗口"><svg><use href="#i-x"/></svg></button>
+    </header>
+    <div class="napcat-login-body">
+      <div class="napcat-qr-stage"><img id="napcat-login-qrcode" alt="QQ 登录二维码"><div class="napcat-qr-wait" id="napcat-qr-wait"><strong>正在读取二维码</strong><span>NapCat 生成后会自动显示</span></div></div>
+    </div>
+    <footer class="napcat-login-foot" id="napcat-login-foot">请使用手机 QQ 扫描二维码，图片会自动刷新。</footer>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
